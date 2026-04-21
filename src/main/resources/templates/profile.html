@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+    <head>
+        <meta charset="UTF-8">
+        <title>Mi perfil</title>
+        <style>
+            body { font-family: Arial, sans-serif; max-width: 600px; margin: 2rem auto; padding: 0 1rem; }
+            h1 { border-bottom: 2px solid #333; padding-bottom: .5rem; }
+            .profile-card { border: 1px solid #ccc; border-radius: 8px; padding: 1.5rem; background: #fafafa; }
+            .field { margin-bottom: .75rem; }
+            .field .label { font-weight: bold; display: inline-block; width: 140px; }
+            .field .value { color: #333; }
+            .logout { margin-top: 1.5rem; }
+        </style>
+    </head>
+    <body>
+        <h1>Consulta de perfil</h1>
+
+        <div class="profile-card">
+            <div class="field">
+                <span class="label">Nombre de usuario:</span>
+                <span class="value" th:text="${user.username}">username</span>
+            </div>
+            <div class="field">
+                <span class="label">Nombre:</span>
+                <span class="value" th:text="${user.firstName}">Nombre</span>
+            </div>
+            <div class="field">
+                <span class="label">Apellidos:</span>
+                <span class="value" th:text="${user.lastName}">Apellidos</span>
+            </div>
+            <div class="field">
+                <span class="label">Email:</span>
+                <span class="value" th:text="${user.email}">email@example.com</span>
+            </div>
+            <div class="field">
+                <span class="label">Teléfono:</span>
+                <span class="value" th:text="${user.phone}">+34 600 000 000</span>
+            </div>
+            <div class="field">
+                <span class="label">Dirección:</span>
+                <span class="value" th:text="${user.address}">Calle Ejemplo 123, Madrid</span>
+            </div>
+        </div>
+
+        <form class="logout" th:action="@{/logout}" method="post">
+            <input type="submit" value="Cerrar sesión" />
+        </form>
+    </body>
+</html>
