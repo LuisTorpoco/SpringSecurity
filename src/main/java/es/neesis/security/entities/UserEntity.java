@@ -17,13 +17,27 @@ import java.util.Set;
 public class UserEntity {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "ID")
     private long id;
+
+    @Column(unique = true, nullable = false)
     private String username;
+
     @JsonIgnore
     private String password;
-    @ManyToMany(fetch = FetchType.EAGER)
-    private Set<UserRoleEntity> roles = new HashSet<>();
 
+    //Campos nuevos para datos personales
+    private String nombreReal;
+    private String email;
+    private String telefono;
+    private String direccion;
+
+    @ManyToMany(fetch = FetchType.EAGER)
+    @JoinTable(
+            name = "USERS_ROLES",
+            joinColumns = @JoinColumn(name = "user_id"),
+            inverseJoinColumns = @JoinColumn(name = "role_id")
+    )
+    private Set<UserRoleEntity> roles = new HashSet<>();
 }
