@@ -32,7 +32,8 @@ public class LoginController {
             if(auth.getAuthorities().stream().anyMatch(a -> a.getAuthority().equalsIgnoreCase("ADMIN")))
                 redirectView = new RedirectView("/private/helloAdmin");
             else
-                redirectView = new RedirectView("/private/hello");
+                // Los usuarios no administradores van a la pantalla de consulta de perfil
+                redirectView = new RedirectView("/private/profile");
 
             Cookie jwtCookie = new Cookie("jwt", token);
             jwtCookie.setHttpOnly(true);
